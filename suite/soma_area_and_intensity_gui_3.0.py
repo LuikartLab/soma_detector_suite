@@ -2189,7 +2189,7 @@ class SomaDetectorGUI:
             ch_idx, cand = self._force_detect_at(ex, ey)
             if cand is None:
                 self.lbl_force.config(
-                    text='No cell found. Try clicking closer to the soma centre.')
+                    text='No cell found. Try clicking closer to the soma center.')
                 return
             for si, s in enumerate(self.soma_by_ch.get(ch_idx, [])):
                 if (s.get('source') == 'manual' and

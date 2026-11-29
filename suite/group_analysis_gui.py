@@ -595,7 +595,7 @@ class GroupAnalysisApp:
         tk.Frame(ctrl, height=6).pack()
 
         # ── Cre- normalisation ────────────────────────────────────────────────
-        cre_frame = tk.LabelFrame(ctrl, text='Cre⁻ normalisation window',
+        cre_frame = tk.LabelFrame(ctrl, text='Cre⁻ normalization window',
                                   font=('Arial', 9), padx=6, pady=4)
         cre_frame.pack(fill=tk.X, pady=4)
         tk.Label(cre_frame,
@@ -1471,11 +1471,11 @@ class GroupAnalysisApp:
             win = 0
         if total > 0:
             self.lbl_cre_cov.config(
-                text=f'Normalisation: {covered} of {total} kept Cre⁺ cells have a '
+                text=f'Normalization: {covered} of {total} kept Cre⁺ cells have a '
                      f'Cre⁻ reference within ±{win} slices ({100*covered/total:.0f}%)\n'
                      f'F0 from {n_ref} Cre⁻ cells at matching depth, all depths')
         else:
-            self.lbl_cre_cov.config(text='Normalisation: no Cre⁺ cells in the kept set')
+            self.lbl_cre_cov.config(text='Normalization: no Cre⁺ cells in the kept set')
 
     def _update_zrel_label(self):
         if self.df is None:

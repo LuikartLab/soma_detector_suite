@@ -8,7 +8,9 @@ an argument a folder-picker dialog opens (or set INPUT_DIR below).
 For every <basename>_ROI.zip in the input directory:
   1. Locate the matching <basename>.lsm (or .czi) and read its stack shape
      and pixel size.
-  2. Read each ROI; parse z-slice from the ROI name ("ZZZZ-YYYY-XXXX");
+  2. Read each ROI; take its z-slice from the ROI header (hyperstack Z
+     position, else stack position), falling back to the ROI name
+     ("ZZZZ-YYYY-XXXX") for old ROI sets — see roi_z_index();
      rasterize the polygon/freehand/oval perimeter into a 2D boolean mask.
   3. Compute centroid (cy, cx) in pixels, area in µm².
   4. Pack everything into <basename>_ROIs.npz with the keys the soma
@@ -136,6 +138,28 @@ def parse_z_from_name(name, default_z=0):
         return default_z
 
 
+def roi_z_index(roi, n_z):
+    """Return the 0-based z-slice of an ImageJ ROI, clamped to the stack depth.
+
+    ImageJ numbers slices from 1 and stores 0 for "not set".  In order of
+    preference the slice is taken from:
+      1. roi.z_position — the header-2 Z position, set for ROIs drawn on a
+         multi-channel HYPERSTACK.  Those ROIs keep position = 0, and the
+         leading number of their name is the linear stack index
+         (c + (z-1)*nChannels) rather than the slice.
+      2. roi.position — the slice, for ROIs drawn on a plain z-stack.
+      3. the ROI name ("ZZZZ-YYYY-XXXX") — fallback for old ROI sets whose
+         header carries no position.
+    """
+    if roi.z_position > 0:
+        z = roi.z_position - 1
+    elif roi.position > 0:
+        z = roi.position - 1
+    else:
+        z = parse_z_from_name(roi.name, default_z=0)
+    return min(max(z, 0), n_z - 1)
+
+
 def roi_to_mask(roi, image_height, image_width):
     """Rasterize an ImageJ ROI to a (H, W) bool mask plus return its
     centroid and area-in-pixels."""
@@ -234,8 +258,7 @@ def convert_one(roi_zip, output_dir=None):
     pixel_area_um2 = px_um * px_um
 
     for roi in rois:
-        z = parse_z_from_name(roi.name, default_z=0)
-        z = min(max(z, 0), n_z - 1)  # clip into stack range
+        z = roi_z_index(roi, n_z)  # 0-based, clipped into stack range
         mask, cy, cx, area_px = roi_to_mask(roi, h, w)
         if area_px == 0:
             continue
