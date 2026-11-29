@@ -3,8 +3,8 @@
 Automated three-dimensional soma detection, interactive curation, fluorescence quantification and group-level
 statistics for multi-channel confocal stacks (Zeiss CZI / LSM) of genetically manipulated neurons — built by a
 neuroscience laboratory in collaboration with AI coding assistants, and validated against the laboratory's
-published hand-traced data (Prina, Goyette et al., *Brain* 2026). The methods paper that describes and validates
-the suite is published separately; this repository holds only what is needed to run the programs.
+published hand-traced data (Prina, Goyette et al., *Brain* 2026). This repository holds the programs, their
+documentation, a test dataset, and the scripts and data of the validation reported in the methods paper.
 
 The detection engine is **Cellpose-SAM** (Pachitariu, Rariden & Stringer 2025), fine-tuned on the laboratory's
 hand-traced somata; the suite adds z-linking of per-plane labels, plane selection, a learned ranking of
@@ -16,8 +16,10 @@ fits the mixed-effects model of the published study.
 | folder | contents |
 |---|---|
 | [`suite/`](suite/) | the programs: `soma_area_and_intensity_gui_3.0.py` (detector + curation), `cellpose_engine.py`, `cre_classifier_gui.py`, `group_analysis_gui.py`, `mixed_stats.py` (the statistical model), helpers and launchers; `models/` (ranking model; see its README for the Cellpose weights) |
-| [`docs/`](docs/) | the portable-bundle install notes and the v2.2 user guide |
-| [`legacy/`](legacy/) | the classical (v2.1) detector, CPU-only, with its own launcher |
+| [`docs/`](docs/) | [`USER_GUIDE.md`](docs/USER_GUIDE.md): installation, the three programs step by step, and how to reproduce the results on the test data; the portable-bundle install notes; the v2.2 user guide (classical detector) |
+| [`test_data/`](test_data/) | seven confocal stacks of the published study with their curated ROI archives, the parameter settings and the expected output of all three programs |
+| [`validation/`](validation/) | the scripts and data that reproduce the comparison with the hand-traced measurements of the published study (soma size, reporter intensity, statistics) |
+| [`legacy/`](legacy/) | the earlier versions: the classical detector v2.1 (CPU-only, with its own launcher) and versions 1.0, 1.1 and 2.0 |
 
 The repository can be placed in any folder. The launchers run from their own location, the programs find each
 other and the model files relative to their own file, log to the system temp folder, and take image data and
@@ -52,18 +54,22 @@ with all packages and both models, ~5 GB zipped); see [`docs/INSTALL_portable_bu
 1. **Soma Detector** — open a stack, confirm channels / animal / genotype in the file-info dialog, detect, curate
    (click to reject, hold F and click to force-detect, edit outlines), save the ROI set (`*_ROIs.npz`),
    then *Batch Process* a directory of curated stacks to the measurement workbooks.
-2. **Cre classifier** — gate Cre-positive / Cre-negative / double-positive cells on raw or background-normalised
+2. **Cre classifier** — gate Cre-positive / Cre-negative / double-positive cells on raw or background-normalized
    (F/F₀) intensity, with per-cell overrides; writes `classified_*.xlsx` with a settings sheet.
-3. **Group Analysis** — conditions from genotype and Cre construct, per-image Cre-negative normalisation within a
+3. **Group Analysis** — conditions from genotype and Cre construct, per-image Cre-negative normalization within a
    z-window, and the published statistical model (random-intercept mixed model, cluster-robust SE, Scheffé contrasts).
+
+The full instructions are in [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md); [`test_data/`](test_data/) holds a
+small image set with the settings and the expected output of every step.
 
 ## Validation
 
-The suite was validated cell by cell against the hand-traced data of the published study (63 confocal stacks,
-1,120 somata: area concordance CCC 0.94, median area ratio 0.99, no size dependence; normalised reporter
-intensity r = 0.85, 0.95 on the best-curated set), and `mixed_stats.py` reproduces the study's published
-mixed-effects contrasts exactly from its supplementary datasheets. The analysis is reported in the methods paper
-(see Citation).
+The suite was validated cell by cell against the hand-traced data of the published study: 73 confocal stacks
+and 1,211 hand-traced somata, of which 1,055 were matched (area concordance CCC 0.94, median area ratio 1.00,
+94% of cells within ±25% of the traced area, no size dependence); normalized reporter intensity r = 0.85 over
+904 matched cells. `mixed_stats.py` reproduces the study's published mixed-effects contrasts from its
+per-cell data. The scripts, their input data and their output are in [`validation/`](validation/); the
+analysis is reported in the methods paper (see Citation).
 
 ## Citation
 
@@ -73,4 +79,6 @@ doi:10.1093/brain/awag098).
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE). The fine-tuned weights `cpsam_luikart_v2` are distributed separately, as an
+asset of the v3.0 release; they are derived from the Cellpose-SAM weights, and their terms are given in
+[`suite/models/README.md`](suite/models/README.md).

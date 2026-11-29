@@ -19,10 +19,12 @@ Cre classification, and group analysis with the mixed-effects model.
 
 **Soma Detector** (recorded in every archive under `meta_json`): fine-tuned weights `cpsam_luikart_v2`;
 selectivity 0.3; contrast threshold 3.0 for both detection channels; outline breadth 0 µm; cell-probability
-threshold 0; no diameter rescaling; tracks of at least 2 optical sections; opening 1.8 µm; area 25–600 µm².
-These are the program defaults. Channel assignment in the file-information dialog: channel 1 `GFP-AKT1-Cre` or
-`GFP-AKT3-Cre` (as in the file name), channel 2 `mCherry`, channel 3 `tAkt`; genotype `C57BL/6`. No cell in
-these archives was force-detected or drawn by hand; outlines the investigator rejected are stored as rejected.
+threshold 0; no diameter rescaling; tracks of at least 2 optical sections; opening 1.8 µm; area 25–600 µm²;
+surface-cut somata excluded; representative plane "highest mean intensity"; clip 0.05% for the intensity-scaled
+export. These are the program defaults, except that the default representative plane is now the size-adaptive
+rule. Channel names in the file-information dialog: `GFP-AKT1-Cre` or `GFP-AKT3-Cre` (as in the file name),
+`mCherry` and `tAkt`; genotype `C57BL/6`. The archives hold 587 outlines, of which the investigator rejected
+52; none was force-detected or drawn by hand.
 
 **Cre Classifier** (sheet `Classification settings` of the classified workbook): metric F/F0 (mean / background)
 for both channels; Cre cutoff ≥ 1.65; counter-channel (mCherry) cutoff ≥ 2.1; bleed-through slope 0.01;
@@ -53,8 +55,8 @@ These are the values of the row "Fig 9" in Table 3 of the methods paper.
 
 | file | written by | contents |
 |---|---|---|
-| `Fig1Cii_soma_measurements.xlsx` | Soma Detector, batch export | one row per accepted outline: area, mean intensity of every channel, position |
-| `Fig1Cii_intensity_scaled_soma_measurements.xlsx` | Soma Detector, batch export | the same after per-plane intensity scaling; the input of the Cre Classifier |
+| `Fig1Cii_soma_measurements.xlsx` | Soma Detector, export | one row per accepted outline (535 rows for 424 somata): area, position, and mean, background and F/F0 of every channel |
+| `Fig1Cii_intensity_scaled_soma_measurements.xlsx` | Soma Detector, export | the same after per-plane intensity scaling; the input of the Cre Classifier |
 | `classified_Fig1Cii_intensity_scaled_soma_measurements.xlsx` | Cre Classifier | one row per soma with its class, and the settings sheet |
 | `tAkt Intensity soma_size classified_Fig1Cii_intensity_scaled_soma_measurements.xlsx` | Group Analysis, "Save statistics" | pairwise contrasts, model information, condition summary and the individual cells for total AKT and for soma size. The sheet `Export settings` was added by the authors to record the window and the conditions. |
 
@@ -63,14 +65,18 @@ These are the values of the row "Fig 9" in Table 3 of the methods paper.
 The step-by-step walkthrough is in [`../docs/USER_GUIDE.md`](../docs/USER_GUIDE.md), section "Reproducing the
 results on the test data". In short:
 
-1. Open a stack of `Fig 1C ii/` in the Soma Detector. Its archive is loaded with the image, so the curated
-   outlines appear at once. To run detection from scratch, copy the stack to an empty folder and open it there.
-2. Batch-process the folder to obtain the two measurement workbooks.
-3. Classify the intensity-scaled workbook in the Cre Classifier with the settings above.
-4. Open the classified workbook in Group Analysis, set the normalization window to ±6 sections and compare the
-   statistics with the table above.
+1. In the Soma Detector, click **Batch process directory (saved ROI sets)** and select `Fig 1C ii/`. The two
+   measurement workbooks are written from the curated archives; no detection is run.
+2. Classify the intensity-scaled workbook in the Cre Classifier with the settings above.
+3. Open the classified workbook in Group Analysis, set the normalization window to ±6 sections (the default is
+   ±4) and compare the statistics with the table above.
 
-Steps 3 and 4 can also be started directly from the workbooks in `expected_output/`.
+Steps 2 and 3 can also be started directly from the workbooks in `expected_output/`.
+
+To look at the curated outlines, open a stack, cancel the file-information dialog, click **Load ROI Set** and
+select its archive. To try detection and curation, copy a stack to another folder first, because exporting
+overwrites the archive beside the image; a new detection offers uncurated candidates, which are not identical
+to the archived outlines.
 
 ## Source
 

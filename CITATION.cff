@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 title: "Soma Detector Suite"
 version: "3.0"
-date-released: "2026-10-05"
+date-released: "2026-11-29"
 authors:
   - family-names: Luikart
     given-names: Bryan W.
@@ -14,9 +14,11 @@ license: MIT
 repository-code: "https://github.com/LuikartLab/soma_detector_suite"
 preferred-citation:
   type: article
-  title: "Automated Three-Dimensional Soma Detection and Fluorescence Quantification in Multi-Channel Confocal Microscopy via Human–AI Collaborative Development: a Deep-Learning Engine Validated Against a Published Study"
+  title: "Soma Detector: A customizable confocal microscopy image analysis software suite for the automated detection, classification, and analysis of soma area and fluorescence intensity"
   authors:
+    - family-names: Prina
+      given-names: Mackenzi L.
     - family-names: Luikart
       given-names: Bryan W.
   year: 2026
-  journal: "[journal]"
+  status: in-preparation
