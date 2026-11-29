@@ -6,3 +6,8 @@
 *.ico binary
 *.png binary
 *.npz binary
+*.lsm binary
+*.czi binary
+*.xlsx binary
+*.zip binary
+*.tif binary

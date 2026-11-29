@@ -7,8 +7,13 @@ python312/
 # large model weights (see suite/models/README.md)
 suite/models/cpsam_luikart_v2
 suite/models/cellpose/
-# image data and curated ROI archives are not part of the repository
+# image data and curated ROI archives are not tracked...
 *.lsm
 *.czi
 *_ROIs.npz
 *_ROI.zip
+# ...except the test dataset and the data of the validation
+!test_data/**
+!validation/data/**
+# TIFF copies of the figures, written when the validation scripts are run
+validation/**/*.tif
