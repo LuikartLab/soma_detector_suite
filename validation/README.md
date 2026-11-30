@@ -38,6 +38,12 @@ the archive's `meta_json`). Archives made with the earlier classical detector or
 Cellpose-SAM weights are scored the same way but reported separately (sheets "Archives not in comparison" and
 "Mixed-engine sets by archive"). At present that applies to 19 of the 27 stacks of `Fig 1B iv`.
 
+The classification is the one recorded in each classified workbook (sheet `Classification settings`). The
+workbook of `Fig 2B` holds seven manual overrides: red-only control cells of two images (image 01 of
+CC123802_011423_1 and of CC126907_122622_4) that the folder-wide cutoff had classed "Both positive", which left
+those two mice without a Cre⁻ reference. They are listed in the `Override` column and in the
+`.overrides.json` file beside the measurement workbook.
+
 Cells are paired one to one by centroid (Hungarian assignment; at most 6 µm apart and within three optical
 sections). The suite's normalized intensity is the Group Analysis value with a Cre⁻ normalization window of ±6
 optical sections.
@@ -60,7 +66,7 @@ written by `human_vs_program_farred.py`, so run it second.
 
 * Soma size: 73 stacks, 1,211 hand-traced cells, 1,055 (87.1%) matched; median area ratio 0.997, concordance
   correlation 0.937, 94% of cells within ±25% of the traced area, median overlap (IoU) of the two outlines 0.88.
-* Reporter intensity: 988 cells traced in both analyses, 904 of them with a normalized value from the suite;
-  r = 0.85 and concordance 0.85 for the normalized values; the Cre-positive/negative call agrees for 96% of cells.
+* Reporter intensity: 988 cells traced in both analyses, 918 of them with a normalized value from the suite;
+  r = 0.85 and concordance 0.85 for the normalized values; the Cre-positive/negative call agrees for 97% of cells.
 * Statistics: every published contrast, standard error, z statistic and Scheffé p-value is reproduced from the
   published values by `mixed_stats.py`.

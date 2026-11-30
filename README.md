@@ -67,7 +67,7 @@ small image set with the settings and the expected output of every step.
 The suite was validated cell by cell against the hand-traced data of the published study: 73 confocal stacks
 and 1,211 hand-traced somata, of which 1,055 were matched (area concordance CCC 0.94, median area ratio 1.00,
 94% of cells within ±25% of the traced area, no size dependence); normalized reporter intensity r = 0.85 over
-904 matched cells. `mixed_stats.py` reproduces the study's published mixed-effects contrasts from its
+918 matched cells. `mixed_stats.py` reproduces the study's published mixed-effects contrasts from its
 per-cell data. The scripts, their input data and their output are in [`validation/`](validation/); the
 analysis is reported in the methods paper (see Citation).
 
