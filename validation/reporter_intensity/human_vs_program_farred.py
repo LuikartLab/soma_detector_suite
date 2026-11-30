@@ -317,6 +317,25 @@ hum_all = pd.concat(hum_all, ignore_index=True); prog_all = pd.concat(prog_all, 
 pairs['in_comparison'] = pairs['archive'] == 'fine-tuned'
 hum_all['in_comparison'] = hum_all['archive'] == 'fine-tuned'
 pub = published_table()
+# ── one correction to the published data set (2026-11-30) ─────────────────────
+# Datasheet "Figure 1e tAKT" (Fig 1B iv): animals 17, 18 and 19, coded Pten;Akt1, hold value for value and in the same
+# order the cells of the Pten;Akt3 animals 22, 23 and 24 (CC123802_011423_3/_4/_5). The hand-traced cells of the group's
+# own three mice (manual workbook, sheet PtenAkt1) take their place: 57 values out (38 knockout, 19 WT), 50 in (38
+# knockout, 12 WT), 408 -> 401 cells. The data set exactly as printed is kept in sheet 'Published cells (as printed)',
+# and farred_mixed_model.py still validates the model on the datasheet as printed.
+PUB_FIX = {'Fig 1B iv': {'copied': ['animal 17', 'animal 18', 'animal 19'], 'sheet': 'PtenAkt1',
+                         'own': ['CC130622_112822_3', 'CC130622_112822_4', 'CC130622_112822_5']}}
+pub_printed = pub.copy()
+pub['source'] = 'published datasheet'
+for _f, _fx in PUB_FIX.items():
+    _mouse = hum_all['key'].str.split('|').str[0]
+    _own = hum_all[(hum_all['folder'] == _f) & (hum_all['sheet'] == _fx['sheet']) & _mouse.isin(_fx['own'])]
+    _add = pd.DataFrame({'folder': _f, 'condition': _own['condition'].values, 'animal': _mouse[_own.index].values, 'norm': _own['norm'].values,
+                         'source': 'hand-traced workbook (in place of %s)' % ', '.join(_fx['copied'])})
+    _drop = (pub['folder'] == _f) & pub['animal'].isin(_fx['copied'])
+    print('%-10s published data set corrected: %d values of %s out, %d hand-traced values of %s in; %d -> %d cells' % (
+        _f, int(_drop.sum()), ', '.join(_fx['copied']), len(_add), ', '.join(_fx['own']), int((pub['folder'] == _f).sum()), int((pub['folder'] == _f).sum()) - int(_drop.sum()) + len(_add)), flush=True)
+    pub = pd.concat([pub[~_drop], _add], ignore_index=True)
 PW = 'program_norm_win%d' % WINDOW
 os.makedirs(OUT, exist_ok=True)
 
@@ -386,6 +405,7 @@ with pd.ExcelWriter(xlsx) as xw:
     hum_all.round(4).to_excel(xw, sheet_name='Human cells', index=False)
     prog_all.round(4).to_excel(xw, sheet_name='Program cells', index=False)
     pub.round(6).to_excel(xw, sheet_name='Published cells', index=False)
+    pub_printed.round(6).to_excel(xw, sheet_name='Published cells (as printed)', index=False)
 
 # Prism-ready columns: per figure the published hand-drawn values and the Soma Detector values (+-6 sections) of every group
 pr_path = os.path.join(OUT, 'prism_ready_values_Figs7-11.xlsx')

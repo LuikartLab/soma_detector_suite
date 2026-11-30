@@ -44,6 +44,15 @@ CC123802_011423_1 and of CC126907_122622_4) that the folder-wide cutoff had clas
 those two mice without a Cre⁻ reference. They are listed in the `Override` column and in the
 `.overrides.json` file beside the measurement workbook.
 
+The published per-cell values carry one correction, in `Fig 1B iv` (Fig 8 of the methods paper). In the
+published data set (sheet `Figure 1e tAKT`), animals 17, 18 and 19 of the *Pten;Akt1* group hold, value for
+value, the cells of the *Pten;Akt3* animals 22, 23 and 24. `human_vs_program_farred.py` replaces those 57 values
+with the 50 hand-traced values of the group's own three mice (CC130622_112822_3, _4 and _5; sheet `PtenAkt1` of
+the manual quantification workbook), which gives 401 cells in place of 408. The corrected set is sheet
+"Published cells" of the output workbook and the set exactly as printed is sheet "Published cells (as printed)".
+None of the four comparisons drawn in the published panel changes its significance. `farred_mixed_model.py`
+still checks the model against the data set as printed.
+
 Cells are paired one to one by centroid (Hungarian assignment; at most 6 µm apart and within three optical
 sections). The suite's normalized intensity is the Group Analysis value with a Cre⁻ normalization window of ±6
 optical sections.
